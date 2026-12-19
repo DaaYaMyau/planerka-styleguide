@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="207" height="135" viewBox="0 0 207 135" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="M_SafetyFolder">
+<path id="Q_FolderBack" d="M0 12C0 5.37258 5.37258 0 12 0H43.7749C47.7163 0 51.4064 1.93552 53.6471 5.1781L56.6546 9.53035C58.8953 12.7729 62.5854 14.7084 66.5269 14.7084H195C201.627 14.7084 207 20.081 207 26.7084V110C207 116.627 201.627 122 195 122H12C5.37258 122 0 116.627 0 110V12Z" fill="#FFDA70"/>
+<rect id="Q_FolderFront" x="7.51758" y="27" width="191.966" height="38" rx="11" fill="white"/>
+<g id="M_FolderContent">
+<path d="M0 40H207V123C207 129.627 201.627 135 195 135H12C5.37258 135 0 129.627 0 123L0 40Z" fill="#FFDA70"/>
+</g>
+</g>
+</svg>

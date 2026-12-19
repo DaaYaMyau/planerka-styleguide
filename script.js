@@ -33,7 +33,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.documentElement.classList.add('reveal-ready');
 }
 
-document.querySelectorAll('.guide-section .diagram').forEach(diagram => {
+document.querySelectorAll('#logo .diagram, #graphics .diagram').forEach(diagram => {
   const width = diagram.scrollWidth;
   const height = diagram.offsetHeight;
   const viewport = document.createElement('div');
@@ -52,42 +52,3 @@ document.querySelectorAll('.guide-section .diagram').forEach(diagram => {
   fit();
 });
 
-const planerkaOrigin = '';
-const form = document.querySelector('.subscription-form');
-const consents = form.querySelector('.consents');
-const message = form.querySelector('[role=status]');
-const submit = form.querySelector('button');
-
-form.addEventListener('focusin', () => {
-  if (planerkaOrigin) consents.hidden = false;
-  else message.textContent = 'Подписка пока недоступна. Адрес не отправлен.';
-});
-form.querySelector('a').href = planerkaOrigin + '/privacy';
-form.querySelector('[type=checkbox]').disabled = !planerkaOrigin;
-
-form.addEventListener('submit', async event => {
-  event.preventDefault();
-  if (!planerkaOrigin || submit.disabled) return;
-  submit.disabled = true;
-  message.textContent = 'Отправляем…';
-  try {
-    const response = await fetch(planerkaOrigin + '/styleguide/subscriptions', {
-      method: 'POST',
-      body: new FormData(form),
-      credentials: 'omit'
-    });
-    const data = await response.json();
-    if (response.status === 422) {
-      message.textContent = data.error;
-      return;
-    }
-    if (response.status !== 201 || !data.subscribed) throw Error();
-    form.querySelector('.subscription-row').hidden = true;
-    consents.hidden = true;
-    message.textContent = 'Вы подписаны, сообщим о запуске.';
-  } catch {
-    message.textContent = 'Не удалось подтвердить подписку. Попробуйте позже.';
-  } finally {
-    submit.disabled = false;
-  }
-});
